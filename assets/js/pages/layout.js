@@ -260,7 +260,18 @@
         gap: '4px 12px',
         flexWrap: 'wrap'
       }
-    }, React.createElement("span", null, "© ", new Date().getFullYear(), " Anchor Solas Pipe Band"), React.createElement("span", {
+    }, React.createElement("span", null, "© ", new Date().getFullYear(), " Anchor Solas Pipe Band \xB7 ", React.createElement("a", {
+      href: "/privacy/",
+      className: "aspb-link",
+      onClick: e => {
+        e.preventDefault();
+        go('privacy');
+      },
+      style: {
+        color: 'inherit',
+        textDecoration: 'none'
+      }
+    }, "Privacy")), React.createElement("span", {
       style: {
         fontStyle: 'italic',
         fontFamily: 'var(--font-serif)',

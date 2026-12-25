@@ -9,7 +9,7 @@ Project memory for Claude Code. Put this file at the root of the `anchorsolaspb.
 - Live at **https://www.anchorsolaspb.com** (HTTPS enforced). `https://anchorsolaspb.github.io` redirects there.
 - Built and maintained by Crego (owner of the repo and the `anchorsolaspb` GitHub organisation).
 - Must stay **free to run**. Do not add paid services.
-- Latest built version is **v1.12.1** (see `CHANGELOG.md`). The `<meta name="version">` tag in `index.html` holds the current version.
+- Latest built version is **v1.13.0** (see `CHANGELOG.md`). The `<meta name="version">` tag in `index.html` holds the current version.
 
 ## Hosting and services
 
@@ -37,8 +37,8 @@ No wildcard records. Custom domain in GitHub Pages settings is `www.anchorsolasp
 
 ```
 index.html                 Shell page for /. Loads scripts in order, holds meta, OG, version tags and JSON-LD (site name, logo)
-about/index.html, events/index.html, book/index.html
-                           Copies of the shell for /about/, /events/, /book/. Identical except title, description, canonical, og:title/description/url. Keep all four in sync
+about/index.html, events/index.html, book/index.html, privacy/index.html
+                           Copies of the shell for /about/, /events/, /book/, /privacy/. Identical except title, description, canonical, og:title/description/url. Keep all five in sync
 favicon.ico                Site icon 16/32/48 px (navy mark in a white circle). Also assets/images/favicon-48/96/144/192.png (listed first in <head> so Google uses a large, sharp one), icon-512.png (JSON-LD logo), apple-touch-icon.png. Make icons from the full-size mark in git history (commit ad89244, logo-mark-navy.png 428x545), not the 200 px site copy
 404.html                   Standalone "page not found" page served by GitHub Pages. Plain HTML, absolute /assets paths, noindex
 CNAME                      Custom domain (managed by GitHub)
@@ -68,12 +68,13 @@ assets/js/app.js           App shell, hash routing, next-page button
 - **No build step in the repo.** Page files in `assets/js/pages/` and `app.js` are plain JavaScript using `React.createElement` (they were compiled from JSX once, readable and unminified). Edit them directly. Do not introduce JSX, bundlers or npm unless asked.
 - Scripts are classic `<script>` tags, not modules. Components share state through globals: `window.AnchorSolasDesignSystem_897ee1`, `window.EVENTS`, `window.HERO`, `window.IG_POSTS`, `window.__RES`, and each page file assigns its screen to `window` (e.g. `window.EventsScreen`).
 - All paths in the shells and JS are root-absolute (`/assets/...`, `/events.json`) because the shells live in sub-folders. `events-data.js` turns CMS image paths into `/assets/...`.
-- Load order in `index.html` matters: React, ReactDOM, lucide, design-system, images, events-data, form-config, pages/layout, home, events, about, book, app.
+- Load order in `index.html` matters: React, ReactDOM, lucide, design-system, images, events-data, form-config, pages/layout, home, events, about, book, privacy, app.
 - **Routing** uses real paths: `/`, `/about/`, `/events/`, `/book/` (`pathOf()`, `fromPath()` in `app.js`). `go(page)` uses `history.pushState`; the page shell for that path is what search engines and direct visits load. Old `#about`-style links are rewritten to the path with `replaceState`. Tab title updates per page. Links in `layout.js` and `404.html` use the paths.
 - **Page transitions**: `withTransition()` in `app.js` wraps every page change in `document.startViewTransition` (450 ms crossfade, set on `::view-transition-*(root)` in `styles.css`). Without View Transitions it falls back to the `.aspb-page` fade plus header colour transitions (`.aspb-header`). Skipped under reduced motion.
 - **Events** become "past" once their last day has passed and only past events are shown. Tabs are **Past Events** (`type: Performance`) and **Past Competitions** (`type: Competition`).
 - **Book Us packages**: `Packages` in `pages/book.js` renders cards from `PACKAGES` (line-up letters p/s/b/m, "Good for" text) above the unchanged form section. `PERFS` is the single list of Performance options; cards pick one via `choose()`, which ticks the radio, shows the "Picked from the card above" tag and scrolls to `.aspb-book-panel`. CSS is under `aspb-pk-` in `styles.css`.
 - **Booking form** posts JSON to `https://api.web3forms.com/submit` with a hidden `botcheck` honeypot. States are idle, sending, sent, error (error shows a mailto fallback). Budget slider is S$200 to S$10,000+ (step 50); `RangeSlider` in `design-system.js` picks the thumb by drag direction when both share a value and hands the drag over when one passes the other. Its pointerdown calls `preventDefault()` (plus `userSelect: none` and `onDragStart` blocked) so the browser never starts a native drag image or text selection.
+- **Privacy notice** (`pages/privacy.js`, text in `SECTIONS`) must stay true. Update it and its `UPDATED` date whenever the form, its provider, analytics, cookies or embeds change. It promises enquiries are deleted from the inbox within 12 months and that Web3Forms keeps copies for no more than 3 years (its default).
 - **Home hero** is an auto-advancing slideshow (5 s, pauses on hover/focus, dots, swipe, still under reduced motion), framed by gold corner brackets.
 - **Events heading** shows up to 3 Instagram post cards as a fanned "hand" placed absolutely in the empty space beside the heading and tabs (`bottom: -30px` above 760px, so the hover fan clears the sticky header). It must never add height to the page. Card photos are 3:4 with `object-fit: contain` (whole image shown, never cropped). Hidden when `instagram.json` has no posts.
 - **Icons**: `assets/js/vendor/lucide.js` only holds the icons in use (arrow-right, check, clock, instagram, mail, map-pin, send, youtube). A new icon name renders blank until its entry is copied in from the full lucide v0.460.0 build.
@@ -106,7 +107,7 @@ When changing a schema, keep stored values backward compatible (the loaders acce
 
 ## Release workflow (follow every time)
 
-1. Bump the version: patch `v1.7.x` for fixes, minor `v1.x.0` for features. Update `<meta name="version">` in all four shells (`index.html`, `about/`, `events/`, `book/`) and add a dated entry at the top of `CHANGELOG.md`.
+1. Bump the version: patch `v1.7.x` for fixes, minor `v1.x.0` for features. Update `<meta name="version">` in all five shells (`index.html`, `about/`, `events/`, `book/`, `privacy/`) and add a dated entry at the top of `CHANGELOG.md`.
 2. **Never overwrite CMS-managed or secret files** in an update: `events.json`, `hero.json`, `instagram.json`, `.pages.yml` (unless the schema changes, then give the full new config to paste into Pages CMS Configuration), `assets/js/form-config.js`, `CNAME`.
 3. Use `v<version>` as the commit message.
 4. Test at 375px, 768px and 1024px+ widths: no horizontal scroll, no console errors.

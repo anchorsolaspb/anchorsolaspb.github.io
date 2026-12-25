@@ -1,5 +1,9 @@
 # Anchor Solas Pipe Band website: changelog
 
+## v1.13.0 (25 Dec 2026)
+- New privacy notice at www.anchorsolaspb.com/privacy/, linked in the footer of every page. It covers what the band collects, how it is used, who handles it, how long it is kept, how to ask for changes or photo removal, and the Data Protection Officer contact.
+- The note under the booking form now says enquiries go through Web3Forms (it used to say "straight to" the band's email), asks for agreement to use the details, and links to the privacy notice in a new tab so nothing typed is lost.
+
 ## v1.12.1 (11 Oct 2026)
 - Fewer references to the 64th Boys' Brigade. The band's roots and its training of the 64th Boys' Brigade Pipe Band are now mentioned only in the "Who we are" section at the top of the About page (the "Our roots" paragraph and the festival photo caption).
 - Removed from: the Home intro, the Home About card, the About page's Google description, the teaching objective, the vision, and the meaning of "Anchor".

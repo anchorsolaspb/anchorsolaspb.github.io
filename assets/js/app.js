@@ -1,14 +1,15 @@
 const {
   Toast
 } = window.AnchorSolasDesignSystem_897ee1;
-const PAGES = ['home', 'about', 'events', 'book'];
+const PAGES = ['home', 'about', 'events', 'book', 'privacy'];
 const TITLES = {
   home: 'Anchor Solas Pipe Band',
   about: 'About | Anchor Solas Pipe Band',
   events: 'Events | Anchor Solas Pipe Band',
-  book: 'Book Us | Anchor Solas Pipe Band'
+  book: 'Book Us | Anchor Solas Pipe Band',
+  privacy: 'Privacy Notice | Anchor Solas Pipe Band'
 };
-// Each page has its own address: /, /about/, /events/, /book/ (separate HTML files so search engines can list them)
+// Each page has its own address: /, /about/, /events/, /book/, /privacy/ (separate HTML files so search engines can list them)
 const pathOf = p => p === 'home' ? '/' : '/' + p + '/';
 const fromPath = () => {
   const seg = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
@@ -26,7 +27,8 @@ const NEXT = {
   home: ['about', 'About'],
   about: ['events', 'Events'],
   events: ['book', 'Book Us'],
-  book: ['home', 'Home']
+  book: ['home', 'Home'],
+  privacy: ['home', 'Home']
 };
 function NextPage({
   page,
@@ -113,7 +115,8 @@ function App() {
     home: HomeScreen,
     events: EventsScreen,
     about: AboutScreen,
-    book: BookScreen
+    book: BookScreen,
+    privacy: PrivacyScreen
   }[page] || HomeScreen;
   return React.createElement(React.Fragment, null, React.createElement(Header, {
     page: page,

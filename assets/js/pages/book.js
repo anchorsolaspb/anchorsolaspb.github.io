@@ -480,7 +480,11 @@
         font: '400 13px/1.5 var(--font-sans)',
         color: 'var(--text-muted)'
       }
-    }, HAS_KEY ? 'Your enquiry goes straight to ' + TO + '.' : 'Sending opens your email app with the details filled in, addressed to ' + TO + '.'))))));
+    }, HAS_KEY ? 'Your enquiry is emailed to ' + TO + ' through Web3Forms, our form service.' : 'Sending opens your email app with the details filled in, addressed to ' + TO + '.', " By sending it, you agree to us using your details to reply and arrange your booking, as set out in our ", React.createElement("a", {
+      href: "/privacy/",
+      target: "_blank",
+      rel: "noopener"
+    }, "privacy notice"), "."))))));
   }
   window.BookScreen = BookScreen;
 })();
